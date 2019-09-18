@@ -1,15 +1,15 @@
 - This guide assumes the [Vulkan-Headers](https://github.com/KhronosGroup/Vulkan-Headers), [Vulkan-Loader](https://github.com/KhronosGroup/Vulkan-Loader), [Vulkan-Tools](https://github.com/KhronosGroup/Vulkan-Tools), [Vulkan-ValidationLayers](https://github.com/KhronosGroup/Vulkan-ValidationLayers), [LunarG/VulkanSamples](https://github.com/LunarG/VulkanSamples), and [LunarG/VulkanTools](https://github.com/LunarG/VulkanTools) repositories have been cloned to a known directory on the system. If necessary, see the `BUILD.md` file in each repository for information on how to clone and build the projects.
-- If build issues exist at any point in the Vulkan header integration process, propose a fix by creating a pull request or creating an issue in the relevant repository
+- If build issues exist at any point in the Vulkan header integration process, include the fix in the known-good update commit, propose a fix by creating a pull request, or create an issue in the relevant repository and wait for resolution.
 
-## Clone and build the [Vulkan-Headers](https://github.com/KhronosGroup/Vulkan-Headers)
+## Clone and build the Vulkan-Headers
 
 The first step of integrating Vulkan header updates is to checkout and build the desired Vulkan-Headers commit—typically this is the latest tagged release.
 
 ## Pull and build the dependent repositories
 
-### Update the [Vulkan-Loader](https://github.com/KhronosGroup/Vulkan-Loader), [Vulkan-ValidationLayers](https://github.com/KhronosGroup/Vulkan-ValidationLayers), and [Vulkan-Tools](https://github.com/KhronosGroup/Vulkan-Tools) known-good files
+### Update the Vulkan-Loader, Vulkan-ValidationLayers, and Vulkan-Tools known-good files
 
-**Note**: The recommended order for updating the repositories: 1. Vulkan-Loader, 2. Vulkan-ValidationLayers, 3. Vulkan-Tools, 4. the LunarG repositories when applicable (see the [update LunarG known-good section](#TODO Fill out link here) below for more information).
+**Note**: The recommended order for updating the repositories: 1. Vulkan-Loader, 2. Vulkan-ValidationLayers, 3. Vulkan-Tools, 4. the LunarG repositories when applicable (see the [update LunarG known-good section](#TODO Fill out link here) below for more information). If the known-good of any repository other than Vulkan-Loader needs to be updated, all previous repositories' known-good files must be updated using the procedure described in this wiki.
 
 #### 1. Checkout and pull the `master` branch
 
@@ -21,6 +21,14 @@ Using your favorite command prompt, navigate to the `scripts` directory and run 
 ```
 ./generate_source.py ../../Vulkan-Headers/registry/
 ```
+
+##### 2-1. Vulkan-ValidationLayers sub-step: check for VUID inconsistencies
+
+In Vulkan-ValidationLayers, every time the `generate_source.py` script is run a new VUID database is generated. When VUIDs are added, removed, or modified consistency testing must be performed. The `vk_validation_stats.py` script found in the ValidationLayers `scripts` directory can be used to report consistency warnings using the `-c` option.
+```
+./vk_validation_stats.py ../../Vulkan-Headers/registry/validusage.json -c
+```
+All consistency warnings must be resolved and included in the known-good update commit.
 
 #### 3. Build the project
 
@@ -46,9 +54,18 @@ Every repository contains a `scripts/known_good.json` file which contains inform
 
 #### 6. Commit changes
 
+Commit all changes (e.g., newly generated scripts, known-good files, etc.) in a single commit on a branch and push it up to the online repository.
+
 #### 7. Create a pull request in the relevant repository
 
-#### 8. Tag the known-good commit
+Verify the branch with the proposed known-good commit is rebased on the tip of `master` and create a pull request in the GitHub repository. The repository owner will assign someone with push rights and specify reviewers for the PR. Prior to approval, the proposed changes will be run through internal LunarG CI testing.
 
+#### 8. Rebase changes onto `master`
+
+Once the known-good update PR is approved, the assignee will rebase the approved commits onto `master`.
+
+#### 9. Tag the known-good commit
+
+Once approved and rebased onto `master`, the known-good update commit must be marked with a version tag. For more information on the version tag format see the "Version Tagging Scheme" section of each repository's `BUILD.md` file
 
 ### Update the LunarG/VulkanTools and LunarG/VulkanSamples known-good files
