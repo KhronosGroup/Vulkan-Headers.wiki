@@ -86,7 +86,7 @@ Updating the Known-good files in LunarG repositories follows the same steps as u
 
 ### Testing LunarG builds
 
-  - LunarG/VulkanTools: 
+  - LunarG/VulkanTools: Build Debug and Release on Linux and Windows. Verify vktrace/replay works. Verify several of the layers built in this repo work.
   - LunarG/VulkanSamples: Build all and run a few of the Vulkan Samples. Instructions on how to build and run the LunarG Vulkan samples can be found in the repository's [`BUILD.md` file](https://github.com/LunarG/VulkanSamples/blob/master/BUILD.md).
 
 ### Updating LunarG known-good files
