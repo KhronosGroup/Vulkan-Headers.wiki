@@ -9,7 +9,15 @@ The first step of integrating Vulkan header updates is to checkout and build the
 
 ### Update the Vulkan-Loader, Vulkan-ValidationLayers, and Vulkan-Tools known-good files
 
-**Note**: The recommended order for updating the repositories: 1. Vulkan-Loader, 2. Vulkan-ValidationLayers, 3. Vulkan-Tools, 4. the LunarG repositories when applicable (see the [update LunarG known-good section](#TODO Fill out link here) below for more information). If the known-good of any repository other than Vulkan-Loader needs to be updated, all previous repositories' known-good files must be updated using the procedure described in this wiki.
+#### Recommended order for updating the repositories
+
+If the known-good of any repository other than Vulkan-Loader needs to be updated, all previous repositories' known-good files must be updated using the procedure described in this wiki.
+1. Vulkan-Loader
+2. Vulkan-ValidationLayers
+3. Vulkan-Tools
+4. LunarG repositories when applicable
+
+**Note**: The Vulkan-ValidationLayers GitHub CI currently contains a dependency on LunarG-VulkanTools. Occasionally Vulkan-Header updates require changes to be made to LunarG-VulkanTools before updating Vulkan-ValidationLayers known-good files (see the [update LunarG known-good section](https://github.com/KhronosGroup/Vulkan-Headers/wiki/Integrating-Vulkan-Header-Updates-into-Vulkan-Repositories#update-the-lunargvulkantools-and-lunargvulkansamples-known-good-files) below for more information).
 
 #### 1. Checkout and pull the `master` branch
 
@@ -22,7 +30,11 @@ Using your favorite command prompt, navigate to the `scripts` directory and run 
 ./generate_source.py ../../Vulkan-Headers/registry/
 ```
 
-##### 2-1. Vulkan-ValidationLayers sub-step: check for VUID inconsistencies
+##### 2-1. Propogate `genvk.py` changes
+
+All Khronos and LunarG Vulkan repositories contain a flavor of Vulkan-Headers's `genvk.py`. If `genvk.py` in the Vulkan-Headers repository is modified, the same changes must be made to each version of the file in each repository as part of the header update.
+
+##### 2-2. Vulkan-ValidationLayers sub-step: check for VUID inconsistencies
 
 In Vulkan-ValidationLayers, every time the `generate_source.py` script is run a new VUID database is generated. When VUIDs are added, removed, or modified consistency testing must be performed. The `vk_validation_stats.py` script found in the ValidationLayers `scripts` directory can be used to report consistency warnings using the `-c` option.
 ```
@@ -69,3 +81,5 @@ Once the known-good update PR is approved, the assignee will rebase the approved
 Once approved and rebased onto `master`, the known-good update commit must be marked with a version tag. For more information on the version tag format see the "Version Tagging Scheme" section of each repository's `BUILD.md` file
 
 ### Update the LunarG/VulkanTools and LunarG/VulkanSamples known-good files
+
+
