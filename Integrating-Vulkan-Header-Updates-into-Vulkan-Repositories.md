@@ -32,7 +32,7 @@ Using your favorite command prompt, navigate to the `scripts` directory and run 
 
 #### 2-1. Propogate `genvk.py` changes
 
-All Khronos and LunarG Vulkan repositories contain a flavor of Vulkan-Headers's `genvk.py`. If `genvk.py` in the Vulkan-Headers repository is modified, the same changes must be made to each version of the file in each repository as part of the header update.
+All Khronos repositories and LunarG/VulkanTools contain a flavor of Vulkan-Headers's `genvk.py`. If `genvk.py` in the Vulkan-Headers repository is modified, the same changes must be made to each version of the file in each repository as part of the header update.
 
 #### 2-2. Vulkan-ValidationLayers sub-step: check for VUID inconsistencies
 
@@ -81,5 +81,13 @@ Once the known-good update PR is approved, the assignee will rebase the approved
 Once approved and rebased onto `master`, the known-good update commit must be marked with a version tag. For more information on the version tag format see the "Version Tagging Scheme" section of each repository's `BUILD.md` file
 
 ## Update the LunarG/VulkanTools and LunarG/VulkanSamples known-good files
+
+Updating the Known-good files in LunarG repositories follows the same steps as updating the known-good files in the Khronos repositories.
+
+### Testing LunarG builds
+
+
+
+### Updating LunarG known-good files
 
 
