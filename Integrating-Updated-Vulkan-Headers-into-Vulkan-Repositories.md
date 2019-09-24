@@ -74,7 +74,7 @@ Verify the branch with the proposed known-good commit is rebased on the tip of `
 
 ### 8. Rebase changes onto `master`
 
-Once the known-good update PR is approved, the assignee will rebase the approved commits onto `master`.
+Once the known-good update PR is approved, the assignee will rebase the approved commits onto the `master` branch.
 
 ### 9. Tag the known-good commit
 
@@ -86,8 +86,10 @@ Updating the Known-good files in LunarG repositories follows the same steps as u
 
 ### Testing LunarG builds
 
-
+  - LunarG/VulkanTools: 
+  - LunarG/VulkanSamples: Build all and run a few of the Vulkan Samples. Instructions on how to build and run the LunarG Vulkan samples can be found in the repository's [`BUILD.md` file](https://github.com/LunarG/VulkanSamples/blob/master/BUILD.md).
 
 ### Updating LunarG known-good files
 
-
+- LunarG/VulkanTools: Update requires specifying new `Vulkan-Headers`, `Vulkan-Loader`, `Vulkan-Tools`, and `Vulkan-ValidationLayers` commits in `scripts/known_good.json`. Additionally, the new `Vulkan-Headers` commit must be specified in the `build-android/vulkan-headers_revision_android` file and the new `Vulkan-Tools` commit must be specified in the `build-android/vulkan-tools_revision_android` file.
+- LunarG/VulkanSamples: Update requires specifying new `Vulkan-Headers` and `Vulkan-Loader` commits in `scripts/known_good.json`.
