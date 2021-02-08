@@ -11,13 +11,15 @@ The first step of integrating Vulkan header updates is to checkout and build the
 
 ### Recommended order for updating the repositories
 
-If the known-good of any repository other than Vulkan-Loader needs to be updated, all previous repositories' known-good files must be updated using the procedure described in this wiki.
+If the known-good of a repository needs to be updated, all repositories of interest that appear in its known-good files must be updated first using the procedure described in this wiki. See section [5. Update the Known Good Files](https://github.com/KhronosGroup/Vulkan-Headers/wiki/Integrating-Updated-Vulkan-Headers-into-Vulkan-Repositories/#5-update-the-known-good-files) for a list of dependencies per repository. The following list indicates the preferred known-good update order:
 1. Vulkan-Loader
-2. Vulkan-ValidationLayers
+1. Vulkan-ValidationLayers
 3. Vulkan-Tools
 4. LunarG repositories when applicable
 
-**Note**: The Vulkan-ValidationLayers GitHub CI currently contains a dependency on LunarG-VulkanTools. Occasionally Vulkan-Header updates require changes to be made to LunarG-VulkanTools before updating Vulkan-ValidationLayers known-good files (see the [update LunarG known-good section](https://github.com/KhronosGroup/Vulkan-Headers/wiki/Integrating-Vulkan-Header-Updates-into-Vulkan-Repositories#update-the-lunargvulkantools-and-lunargvulkansamples-known-good-files) below for more information).
+**Notes**:
+* Typically the Vulkan-Loader's known-good is updated first, but the Vulkan-ValidationLayers known-good can also be updated first.
+* The Vulkan-ValidationLayers GitHub CI currently contains a dependency on LunarG-VulkanTools. Occasionally Vulkan-Header updates require changes to be made to LunarG-VulkanTools before updating Vulkan-ValidationLayers known-good files (see the [update LunarG known-good section](https://github.com/KhronosGroup/Vulkan-Headers/wiki/Integrating-Vulkan-Header-Updates-into-Vulkan-Repositories#update-the-lunargvulkantools-and-lunargvulkansamples-known-good-files) below for more information).
 
 ### 1. Checkout and pull the `master` branch
 
@@ -40,7 +42,7 @@ In Vulkan-ValidationLayers, every time the `generate_source.py` script is run a 
 ```
 ./vk_validation_stats.py ../../Vulkan-Headers/registry/validusage.json -c
 ```
-All consistency warnings must be resolved and included in the known-good update commit.
+All consistency warnings must be resolved and included in the pull request for the repository's known-good update.
 
 ### 3. Build the project
 
@@ -60,13 +62,13 @@ Every repository contains a `scripts/known_good.json` file which contains inform
 
   - Vulkan-Loader: Update requires specifying a new `Vulkan-Headers` commit in `scripts/known_good.json`
 
-  - Vulkan-ValidationLayers: Update requires specifying new `Vulkan-Headers`, `Vulkan-Loader`, `Vulkan-Tools`, and `LunarG/VulkanTools` commits in `scripts/known_good.json`. Additionally, new `Vulkan-Headers` and `Vulkan-Tools` commits must be specified in the `build-android/known_good.json` file.
+  - Vulkan-ValidationLayers: Update requires specifying a new `Vulkan-Headers` commit in `scripts/known_good.json`. Additionally, new `Vulkan-Headers` and `Vulkan-Tools` commits must be specified in the `build-android/known_good.json` file.
 
   - Vulkan-Tools: Update requires specifying new `Vulkan-Headers` and `Vulkan-Loader` commits in `scripts/known_good.json`. Additionally, a new `Vulkan-Headers` commit must be specified in the `vulkan-headers_revision_android` file.
 
 ### 6. Commit changes
 
-Commit all changes (e.g., newly generated scripts, known-good files, etc.) in a single commit on a branch and push it up to the online repository.
+Commit all changes (e.g., newly generated scripts, known-good files, etc.) in a single commit on a branch and push it up to the online repository. In Vulkan-ValidationLayers, VUID inconsistency resolutions can be included in a single commit with the known-good update or on the same branch in a separate commit.
 
 ### 7. Create a pull request in the relevant repository
 
